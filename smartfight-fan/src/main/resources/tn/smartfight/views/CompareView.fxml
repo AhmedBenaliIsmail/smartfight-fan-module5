@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="tn.smartfight.controllers.CompareController"
+      styleClass="view-root">
+
+    <!-- Selection Bar -->
+    <HBox styleClass="page-header" alignment="CENTER" spacing="16">
+        <padding><Insets top="16" bottom="16" left="20" right="20"/></padding>
+        <Label text="⚖  COMPARE FIGHTERS" styleClass="page-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Label text="Fighter 1 🔴" styleClass="filter-label"/>
+        <ComboBox fx:id="cbFighter1" styleClass="filter-combo" minWidth="200"/>
+
+        <Label text="VS" styleClass="vs-mini-label"/>
+
+        <Label text="🔵 Fighter 2" styleClass="filter-label"/>
+        <ComboBox fx:id="cbFighter2" styleClass="filter-combo" minWidth="200"/>
+
+        <Button fx:id="btnCompare" text="⚔  Compare" styleClass="compare-button"/>
+        <Button fx:id="btnShare"   text="📤  Share"    styleClass="share-button"/>
+    </HBox>
+
+    <!-- Compare Results (dynamically built) -->
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="card-scroll">
+        <VBox fx:id="compareContainer"
+              spacing="0"
+              styleClass="compare-container">
+            <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+        </VBox>
+    </ScrollPane>
+
+    <!-- Hidden labels referenced in controller for win prob -->
+    <Label fx:id="lblWinProb1" visible="false"/>
+    <Label fx:id="lblWinProb2" visible="false"/>
+    <HBox  fx:id="winProbBar"  visible="false"/>
+
+</VBox>

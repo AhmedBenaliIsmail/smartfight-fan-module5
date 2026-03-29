@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="tn.smartfight.controllers.FightCardController"
+      styleClass="view-root">
+
+    <!-- ══════════════ LEFT: Event List ══════════════ -->
+    <VBox styleClass="panel-left" minWidth="280" maxWidth="320">
+        <VBox.vgrow>ALWAYS</VBox.vgrow>
+
+        <!-- Panel Header -->
+        <HBox styleClass="panel-header" alignment="CENTER_LEFT" spacing="8">
+            <padding><Insets top="14" bottom="14" left="16" right="16"/></padding>
+            <Label text="📅  EVENTS" styleClass="panel-title"/>
+        </HBox>
+
+        <!-- Discipline Filter -->
+        <HBox alignment="CENTER_LEFT" spacing="8" styleClass="filter-bar">
+            <padding><Insets top="10" bottom="10" left="12" right="12"/></padding>
+            <Label text="Sport:" styleClass="filter-label"/>
+            <ComboBox fx:id="cbDisciplineFilter" styleClass="filter-combo"
+                      maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <!-- Events ListView -->
+        <ListView fx:id="eventListView"
+                  VBox.vgrow="ALWAYS"
+                  styleClass="event-list"/>
+    </VBox>
+
+    <!-- ══════════════ RIGHT: Fight Card ══════════════ -->
+    <VBox HBox.hgrow="ALWAYS" styleClass="panel-right">
+
+        <!-- Card Header -->
+        <VBox styleClass="card-header">
+            <padding><Insets top="16" bottom="16" left="20" right="20"/></padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label fx:id="lblEventTitle" text="Select an event"
+                       styleClass="event-title"/>
+                <Label fx:id="lblEventStatus" text=""
+                       styleClass="status-badge"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnShare" text="📤  Share Event"
+                        styleClass="share-button"/>
+            </HBox>
+            <Label fx:id="lblEventMeta" text=""
+                   styleClass="event-meta" wrapText="true"/>
+        </VBox>
+
+        <TabPane fx:id="tabsFightDetails" VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="Who vs Who">
+                    <ScrollPane fitToWidth="true" styleClass="card-scroll">
+                        <VBox fx:id="matchupsContainer" spacing="14" styleClass="matchups-container">
+                            <padding><Insets top="16" bottom="20" left="20" right="20"/></padding>
+                        </VBox>
+                    </ScrollPane>
+                </Tab>
+                <Tab text="Statistics">
+                    <ScrollPane fitToWidth="true" styleClass="card-scroll">
+                        <VBox fx:id="statsContainer" spacing="14" styleClass="matchups-container">
+                            <padding><Insets top="16" bottom="20" left="20" right="20"/></padding>
+                        </VBox>
+                    </ScrollPane>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </VBox>
+
+</HBox>

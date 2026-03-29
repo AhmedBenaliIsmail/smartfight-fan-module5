@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="tn.smartfight.controllers.HomeController"
+      styleClass="app-root">
+
+    <!-- ═══════════════════════════ SIDEBAR ═══════════════════════════ -->
+    <VBox styleClass="sidebar" minWidth="200" maxWidth="200">
+        <padding><Insets top="0" bottom="20" left="0" right="0"/></padding>
+
+        <!-- Logo / Brand -->
+        <VBox styleClass="sidebar-brand" alignment="CENTER">
+            <padding><Insets top="24" bottom="20" left="10" right="10"/></padding>
+            <Label text="🥊" styleClass="brand-icon"/>
+            <Label text="FightSphere" styleClass="brand-title"/>
+            <Label text="AI FAN PORTAL" styleClass="brand-subtitle"/>
+        </VBox>
+
+        <Separator styleClass="sidebar-separator"/>
+
+        <!-- Navigation buttons -->
+        <VBox spacing="4" styleClass="nav-section">
+            <padding><Insets top="12" left="12" right="12" bottom="0"/></padding>
+            <Label text="NAVIGATION" styleClass="nav-section-label"/>
+
+            <Button fx:id="btnEvents"
+                    text="⚔  Events &amp; Fight Cards"
+                    styleClass="nav-button"
+                    onAction="#onEventsClicked"
+                    maxWidth="Infinity"/>
+
+            <Button fx:id="btnRankings"
+                    text="🏆  Fighter Rankings"
+                    styleClass="nav-button"
+                    onAction="#onRankingsClicked"
+                    maxWidth="Infinity"/>
+
+            <Button fx:id="btnCompare"
+                    text="⚖  Compare Fighters"
+                    styleClass="nav-button"
+                    onAction="#onCompareClicked"
+                    maxWidth="Infinity"/>
+
+            <Button fx:id="btnProfile"
+                    text="👤  Fighter Profile"
+                    styleClass="nav-button"
+                    onAction="#onProfileClicked"
+                    maxWidth="Infinity"/>
+        </VBox>
+
+        <!-- Spacer -->
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <!-- Footer info -->
+        <VBox styleClass="sidebar-footer" alignment="CENTER">
+            <padding><Insets top="10" left="10" right="10" bottom="10"/></padding>
+            <Label text="FightSphere AI v1.0" styleClass="footer-text"/>
+            <Label text="Tunisia Combat Sports" styleClass="footer-text"/>
+        </VBox>
+    </VBox>
+
+    <!-- ═══════════════════════════ CONTENT ═══════════════════════════ -->
+    <StackPane fx:id="contentArea"
+               HBox.hgrow="ALWAYS"
+               styleClass="content-area"/>
+
+</HBox>

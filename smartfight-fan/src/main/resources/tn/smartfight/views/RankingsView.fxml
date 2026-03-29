@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="tn.smartfight.controllers.RankingsController"
+      styleClass="view-root">
+
+    <!-- Header Bar -->
+    <HBox styleClass="page-header" alignment="CENTER_LEFT" spacing="16">
+        <padding><Insets top="16" bottom="16" left="20" right="20"/></padding>
+        <Label text="🏆  FIGHTER RANKINGS" styleClass="page-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Discipline:" styleClass="filter-label"/>
+        <ComboBox fx:id="cbDiscipline" styleClass="filter-combo" minWidth="160"/>
+        <Label fx:id="lblCount" text="0 fighters ranked" styleClass="count-label"/>
+        <Button fx:id="btnShare" text="📤  Share Rankings" styleClass="share-button"/>
+    </HBox>
+
+    <!-- Rankings Table -->
+    <TableView fx:id="rankingsTable"
+               VBox.vgrow="ALWAYS"
+               styleClass="rankings-table">
+
+        <columns>
+            <TableColumn fx:id="colRank"        text="Rank"         minWidth="70"  maxWidth="90"/>
+            <TableColumn fx:id="colFighter"     text="Fighter"      minWidth="160"/>
+            <TableColumn fx:id="colNickname"    text="Nickname"     minWidth="120"/>
+            <TableColumn fx:id="colRecord"      text="W-L-D"        minWidth="80"  maxWidth="100"/>
+            <TableColumn fx:id="colPoints"      text="Points"       minWidth="80"  maxWidth="100"/>
+            <TableColumn fx:id="colWeightClass" text="Weight Class" minWidth="120"/>
+            <TableColumn fx:id="colDiscipline"  text="Discipline"   minWidth="120"/>
+        </columns>
+
+        <placeholder>
+            <Label text="No rankings available. Check your database connection."
+                   styleClass="empty-label"/>
+        </placeholder>
+    </TableView>
+
+</VBox>

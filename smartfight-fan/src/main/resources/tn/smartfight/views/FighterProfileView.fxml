@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="tn.smartfight.controllers.FighterProfileController"
+            fitToWidth="true"
+            fitToHeight="false"
+            style="-fx-control-inner-background: #f5f5f5;">
+
+    <VBox spacing="20" style="-fx-padding: 20; -fx-background-color: #f5f5f5;">
+
+        <!-- ═══════════════════════════ HEADER SECTION ═══════════════════════════ -->
+        <VBox spacing="10" style="-fx-border-color: #ddd; -fx-border-radius: 8; -fx-padding: 20; -fx-background-color: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 8, 0, 0, 2);">
+
+            <!-- Fighter Name and Nickname -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label fx:id="lblFighterName" text="Fighter Name" style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+                <Label fx:id="lblNickname" text="Nickname" style="-fx-font-size: 16; -fx-text-fill: #666; -fx-font-style: italic;"/>
+            </HBox>
+
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <StackPane prefWidth="120" prefHeight="120" maxWidth="120" maxHeight="120"
+                           style="-fx-background-color: #f0f0f0; -fx-border-color: #d2d2d2; -fx-border-radius: 8; -fx-background-radius: 8;">
+                    <ImageView fx:id="imgFighterPhoto" fitWidth="120" fitHeight="120" preserveRatio="false" visible="false"/>
+                    <Label fx:id="lblPhotoPlaceholder" text="NA" style="-fx-text-fill: #555; -fx-font-size: 24; -fx-font-weight: bold;"/>
+                </StackPane>
+                <VBox spacing="6">
+                    <Label text="Profile Photo" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+                    <Label text="Use local file path, file URI, or http(s) image URL (.png/.jpg/.jpeg/.gif/.webp)." style="-fx-text-fill: #777; -fx-font-size: 12;"/>
+                    <Label fx:id="lblPhotoStatus" text="Using initials placeholder" style="-fx-text-fill: #2f7d32; -fx-font-size: 11;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Basic Info Row 1 -->
+            <HBox spacing="30">
+                <VBox spacing="5">
+                    <Label text="Age:" style="-fx-text-fill: #888; -fx-font-size: 12;"/>
+                    <Label fx:id="lblAge" text="N/A" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                </VBox>
+                <VBox spacing="5">
+                    <Label text="Nationality:" style="-fx-text-fill: #888; -fx-font-size: 12;"/>
+                    <Label fx:id="lblNationality" text="N/A" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                </VBox>
+                <VBox spacing="5">
+                    <Label text="Weight Class:" style="-fx-text-fill: #888; -fx-font-size: 12;"/>
+                    <Label fx:id="lblWeightClass" text="N/A" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                </VBox>
+                <VBox spacing="5">
+                    <Label text="Status:" style="-fx-text-fill: #888; -fx-font-size: 12;"/>
+                    <Label fx:id="lblStatus" text="ACTIVE" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #00aa00;"/>
+                </VBox>
+            </HBox>
+
+            <Separator/>
+
+            <!-- Fighting Record -->
+            <HBox spacing="20">
+                <VBox spacing="5">
+                    <Label text="Record" style="-fx-text-fill: #888; -fx-font-size: 12;"/>
+                    <Label fx:id="lblRecord" text="W-L-D" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                </VBox>
+                <VBox spacing="5">
+                    <Label text="Win Rate" style="-fx-text-fill: #888; -fx-font-size: 12;"/>
+                    <Label fx:id="lblWinRate" text="N/A" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #00aa00;"/>
+                </VBox>
+            </HBox>
+
+            <Separator/>
+
+            <VBox spacing="8">
+                <Label text="Edit Profile" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+                <GridPane hgap="12" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="35"/>
+                        <ColumnConstraints percentWidth="15"/>
+                        <ColumnConstraints percentWidth="25"/>
+                    </columnConstraints>
+
+                    <Label text="Nickname" GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-text-fill: #666;"/>
+                    <TextField fx:id="txtNickname" promptText="Enter nickname" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Nationality" GridPane.columnIndex="0" GridPane.rowIndex="1" style="-fx-text-fill: #666;"/>
+                    <TextField fx:id="txtNationality" promptText="Enter nationality" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Label text="Status" GridPane.columnIndex="2" GridPane.rowIndex="0" style="-fx-text-fill: #666;"/>
+                    <ComboBox fx:id="cbStatus" prefWidth="140" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                    <Label text="Photo URL" GridPane.columnIndex="0" GridPane.rowIndex="2" style="-fx-text-fill: #666;"/>
+                    <TextField fx:id="txtPhotoUrl" promptText="C:\\images\\fighter.jpg or https://..."
+                               GridPane.columnIndex="1" GridPane.rowIndex="2" GridPane.columnSpan="2"/>
+                    <Button fx:id="btnChoosePhoto" text="Browse" onAction="#onChoosePhoto"
+                            GridPane.columnIndex="3" GridPane.rowIndex="2"
+                            style="-fx-background-color: #5a5a5a; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+                    <Button fx:id="btnRetryPhoto" text="Retry" onAction="#onRetryPhoto"
+                            GridPane.columnIndex="2" GridPane.rowIndex="3"
+                            style="-fx-background-color: #3f6c9e; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+                    <Button text="Remove" onAction="#onRemovePhoto"
+                            GridPane.columnIndex="3" GridPane.rowIndex="3"
+                            style="-fx-background-color: #8a2d2d; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+                    <Button text="Save" onAction="#onSaveProfile" GridPane.columnIndex="3" GridPane.rowIndex="1"
+                            style="-fx-background-color: #0066cc; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                </GridPane>
+                <Label fx:id="lblEditFeedback" text="" style="-fx-font-size: 12;"/>
+            </VBox>
+        </VBox>
+
+        <!-- ═══════════════════════════ PERFORMANCE SCORES ═══════════════════════════ -->
+        <VBox spacing="10" style="-fx-border-color: #ddd; -fx-border-radius: 8; -fx-padding: 20; -fx-background-color: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 8, 0, 0, 2);">
+            <Label text="Performance Scores" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+            <Separator/>
+
+            <GridPane hgap="20" vgap="15" style="-fx-padding: 10;">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="25"/>
+                </columnConstraints>
+
+                <!-- Overall Performance Score -->
+                <VBox spacing="5" GridPane.columnIndex="0">
+                    <Label text="Overall" style="-fx-text-fill: #888; -fx-font-size: 11;"/>
+                    <Label fx:id="lblPerformanceScore" text="0.00" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #0066cc;"/>
+                </VBox>
+
+                <!-- Aggression -->
+                <VBox spacing="5" GridPane.columnIndex="1">
+                    <Label text="Aggression" style="-fx-text-fill: #888; -fx-font-size: 11;"/>
+                    <Label fx:id="lblAggression" text="0.0/10" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <!-- Defense -->
+                <VBox spacing="5" GridPane.columnIndex="2">
+                    <Label text="Defense" style="-fx-text-fill: #888; -fx-font-size: 11;"/>
+                    <Label fx:id="lblDefense" text="0.0/10" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <!-- Technique -->
+                <VBox spacing="5" GridPane.columnIndex="3">
+                    <Label text="Technique" style="-fx-text-fill: #888; -fx-font-size: 11;"/>
+                    <Label fx:id="lblTechnique" text="0.0/10" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <!-- Experience -->
+                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <Label text="Experience" style="-fx-text-fill: #888; -fx-font-size: 11;"/>
+                    <Label fx:id="lblExperience" text="0.0/10" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                </VBox>
+            </GridPane>
+        </VBox>
+
+        <!-- ═══════════════════════════ CAREER STATISTICS ═══════════════════════════ -->
+        <VBox spacing="10" style="-fx-border-color: #ddd; -fx-border-radius: 8; -fx-padding: 20; -fx-background-color: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 8, 0, 0, 2);">
+            <Label text="Career Statistics" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+            <Separator/>
+
+            <GridPane hgap="20" vgap="15" style="-fx-padding: 10;">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="25"/>
+                </columnConstraints>
+
+                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="Official Record" style="-fx-text-fill: #888; -fx-font-size: 11;"/>
+                    <Label fx:id="lblCareerOfficialRecord" text="0-0-0" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label text="Total Fights" style="-fx-text-fill: #888; -fx-font-size: 11;"/>
+                    <Label fx:id="lblCareerTotalFights" text="0" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                    <Label text="Win Rate" style="-fx-text-fill: #888; -fx-font-size: 11;"/>
+                    <Label fx:id="lblCareerWinRate" text="0.0%" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #0a7f1f;"/>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                    <Label text="Finish Rate" style="-fx-text-fill: #888; -fx-font-size: 11;"/>
+                    <Label fx:id="lblCareerFinishRate" text="0.0%" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <Label text="Finish Wins" style="-fx-text-fill: #888; -fx-font-size: 11;"/>
+                    <Label fx:id="lblCareerFinishWins" text="0" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <Label text="Decision Wins" style="-fx-text-fill: #888; -fx-font-size: 11;"/>
+                    <Label fx:id="lblCareerDecisionWins" text="0" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                    <Label text="Strike Accuracy" style="-fx-text-fill: #888; -fx-font-size: 11;"/>
+                    <Label fx:id="lblCareerStrikeAccuracy" text="0.0%" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                    <Label text="Total Takedowns" style="-fx-text-fill: #888; -fx-font-size: 11;"/>
+                    <Label fx:id="lblCareerTotalTakedowns" text="0" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                </VBox>
+            </GridPane>
+        </VBox>
+
+        <!-- ═══════════════════════════ RANKING ═══════════════════════════ -->
+        <VBox spacing="10" style="-fx-border-color: #ddd; -fx-border-radius: 8; -fx-padding: 20; -fx-background-color: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 8, 0, 0, 2);">
+            <Label text="🏆 Ranking" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+            <Separator/>
+
+            <HBox spacing="30">
+                <VBox spacing="5">
+                    <Label text="Position" style="-fx-text-fill: #888; -fx-font-size: 12;"/>
+                    <Label fx:id="lblRankPosition" text="Unranked" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #cc7700;"/>
+                </VBox>
+                <VBox spacing="5">
+                    <Label text="Points" style="-fx-text-fill: #888; -fx-font-size: 12;"/>
+                    <Label fx:id="lblRankPoints" text="N/A" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                </VBox>
+                <VBox spacing="5">
+                    <Label text="Season" style="-fx-text-fill: #888; -fx-font-size: 12;"/>
+                    <Label fx:id="lblSeason" text="N/A" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- ═══════════════════════════ RECENT MATCHES ═══════════════════════════ -->
+        <VBox spacing="10" style="-fx-border-color: #ddd; -fx-border-radius: 8; -fx-padding: 20; -fx-background-color: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 8, 0, 0, 2);">
+            <Label text="⚔ Recent Matches" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+            <Separator/>
+
+            <ScrollPane fx:id="matchesScrollPane" fitToWidth="true" style="-fx-control-inner-background: #f5f5f5; -fx-padding: 0;">
+                <VBox fx:id="recentMatchesContainer" spacing="10" style="-fx-padding: 10;">
+                    <Label text="Loading matches..." style="-fx-text-fill: #888; -fx-font-size: 14;"/>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+
+        <!-- Spacer -->
+        <Region VBox.vgrow="ALWAYS"/>
+    </VBox>
+</ScrollPane>
+
+

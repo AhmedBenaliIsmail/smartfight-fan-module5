@@ -1,0 +1,621 @@
+/* ================================================================
+   FightSphere AI — Dark Theme
+   Combat sports aesthetic: dark charcoal + red + blue accents
+   ================================================================ */
+
+/* ── ROOT ──────────────────────────────────────────────────────── */
+.root {
+    -fx-font-family: "Segoe UI", "SF Pro Display", "Helvetica Neue", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #1a1a2e;
+}
+
+.app-root {
+    -fx-background-color: #1a1a2e;
+}
+
+/* ── SIDEBAR ────────────────────────────────────────────────────── */
+.sidebar {
+    -fx-background-color: #0f0f1a;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 12, 0, 3, 0);
+}
+
+.sidebar-brand {
+    -fx-background-color: #0f0f1a;
+}
+
+.brand-icon {
+    -fx-font-size: 36px;
+}
+
+.brand-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 2px;
+}
+
+.brand-subtitle {
+    -fx-text-fill: #e74c3c;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 3px;
+}
+
+.sidebar-separator {
+    -fx-background-color: #2a2a3e;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-pref-height: 1px;
+}
+
+.nav-section-label {
+    -fx-text-fill: #555577;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 2px;
+    -fx-padding: 6 0 4 4;
+}
+
+.nav-section {
+    -fx-background-color: transparent;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #aaaacc;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 12 10 12;
+    -fx-border-color: transparent;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: #1e1e35;
+    -fx-text-fill: #ffffff;
+}
+
+.nav-button.nav-active {
+    -fx-background-color: #e74c3c22;
+    -fx-text-fill: #e74c3c;
+    -fx-border-color: #e74c3c44;
+    -fx-border-width: 0 0 0 3;
+    -fx-font-weight: bold;
+}
+
+.sidebar-footer {
+    -fx-background-color: transparent;
+}
+
+.footer-text {
+    -fx-text-fill: #444466;
+    -fx-font-size: 10px;
+}
+
+/* ── CONTENT AREA ───────────────────────────────────────────────── */
+.content-area {
+    -fx-background-color: #1a1a2e;
+}
+
+.view-root {
+    -fx-background-color: #1a1a2e;
+}
+
+/* ── PAGE HEADER ────────────────────────────────────────────────── */
+.page-header, .panel-header, .card-header {
+    -fx-background-color: #12122a;
+    -fx-border-color: #2a2a4e;
+    -fx-border-width: 0 0 1 0;
+}
+
+.page-title, .panel-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 1px;
+}
+
+/* ── LEFT PANEL ─────────────────────────────────────────────────── */
+.panel-left {
+    -fx-background-color: #13132b;
+    -fx-border-color: #2a2a4e;
+    -fx-border-width: 0 1 0 0;
+}
+
+.panel-right {
+    -fx-background-color: #1a1a2e;
+}
+
+/* ── FILTER BAR ─────────────────────────────────────────────────── */
+.filter-bar {
+    -fx-background-color: #13132b;
+    -fx-border-color: #2a2a4e;
+    -fx-border-width: 0 0 1 0;
+}
+
+.filter-label {
+    -fx-text-fill: #8888aa;
+    -fx-font-size: 12px;
+}
+
+.filter-combo {
+    -fx-background-color: #1e1e3a;
+    -fx-text-fill: #ccccee;
+    -fx-border-color: #3a3a5a;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+.filter-combo .list-cell {
+    -fx-background-color: #1e1e3a;
+    -fx-text-fill: #ccccee;
+}
+
+.filter-combo .combo-box-popup .list-view {
+    -fx-background-color: #1e1e3a;
+    -fx-border-color: #3a3a5a;
+}
+
+/* ── EVENT LIST ─────────────────────────────────────────────────── */
+.event-list {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.event-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 2 4 2 4;
+    -fx-border-color: transparent transparent #1e1e3a transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.event-list .list-cell:hover {
+    -fx-background-color: #1e1e3a;
+}
+
+.event-list .list-cell:selected {
+    -fx-background-color: #e74c3c22;
+    -fx-border-color: #e74c3c44;
+    -fx-border-width: 0 0 0 3;
+}
+
+.event-cell-name {
+    -fx-text-fill: #ddddff;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.event-cell-date {
+    -fx-text-fill: #8888aa;
+    -fx-font-size: 11px;
+}
+
+.discipline-tag {
+    -fx-background-color: #2a2a5a;
+    -fx-text-fill: #8888cc;
+    -fx-font-size: 10px;
+    -fx-padding: 2 6 2 6;
+    -fx-background-radius: 10;
+}
+
+/* ── STATUS BADGES ──────────────────────────────────────────────── */
+.status-badge {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 8 3 8;
+    -fx-background-radius: 10;
+    -fx-letter-spacing: 1px;
+}
+
+.status-badge-small {
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-padding: 2 6 2 6;
+    -fx-background-radius: 8;
+}
+
+.status-scheduled {
+    -fx-background-color: #1a4a2a;
+    -fx-text-fill: #4aee7a;
+}
+
+.status-ongoing {
+    -fx-background-color: #4a1a00;
+    -fx-text-fill: #ff6600;
+}
+
+.status-completed {
+    -fx-background-color: #1a1a4a;
+    -fx-text-fill: #6688ff;
+}
+
+.status-cancelled {
+    -fx-background-color: #3a1a1a;
+    -fx-text-fill: #ee4444;
+}
+
+/* ── EVENT TITLE / META ─────────────────────────────────────────── */
+.event-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.event-meta {
+    -fx-text-fill: #8888aa;
+    -fx-font-size: 12px;
+    -fx-padding: 4 0 0 0;
+}
+
+.event-description {
+    -fx-text-fill: #aaaacc;
+    -fx-font-size: 13px;
+    -fx-line-spacing: 4;
+}
+
+/* ── SECTION HEADERS ────────────────────────────────────────────── */
+.section-header {
+    -fx-text-fill: #e74c3c;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 2px;
+    -fx-padding: 8 0 4 0;
+}
+
+.card-separator {
+    -fx-background-color: #2a2a4e;
+    -fx-padding: 8 0 8 0;
+}
+
+/* ── MATCHUP CARD ───────────────────────────────────────────────── */
+.matchups-container {
+    -fx-background-color: transparent;
+}
+
+.matchup-card {
+    -fx-background-color: #12122a;
+    -fx-background-radius: 10;
+    -fx-border-color: #2a2a4e;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 8, 0, 0, 2);
+    -fx-min-height: 120;
+}
+
+.corner-box {
+    -fx-background-radius: 8;
+    -fx-min-width: 180;
+}
+
+.corner-red {
+    -fx-background-color: linear-gradient(to right, #2a0808, transparent);
+}
+
+.corner-blue {
+    -fx-background-color: linear-gradient(to left, #08082a, transparent);
+}
+
+.fighter-name {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.fighter-nickname {
+    -fx-text-fill: #e74c3c;
+    -fx-font-size: 12px;
+    -fx-font-style: italic;
+}
+
+.fighter-record {
+    -fx-text-fill: #aaaacc;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.fighter-meta {
+    -fx-text-fill: #8888aa;
+    -fx-font-size: 12px;
+}
+
+.vs-label {
+    -fx-text-fill: #e74c3c;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 3px;
+}
+
+.vs-mini-label {
+    -fx-text-fill: #e74c3c;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* ── COMPATIBILITY LABELS ───────────────────────────────────────── */
+.compat-score {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.compat-label {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 2 6 2 6;
+    -fx-background-radius: 8;
+}
+
+.compat-excellent {
+    -fx-background-color: #1a4a2a;
+    -fx-text-fill: #4aee7a;
+}
+
+.compat-acceptable {
+    -fx-background-color: #4a3a00;
+    -fx-text-fill: #ffcc00;
+}
+
+.compat-risky {
+    -fx-background-color: #4a0808;
+    -fx-text-fill: #ff4444;
+}
+
+.weight-class-badge {
+    -fx-background-color: #1e1e4a;
+    -fx-text-fill: #8888cc;
+    -fx-font-size: 10px;
+    -fx-padding: 2 6 2 6;
+    -fx-background-radius: 8;
+}
+
+/* ── RESULT CARD ────────────────────────────────────────────────── */
+.result-card {
+    -fx-background-color: #12122a;
+    -fx-background-radius: 8;
+    -fx-border-color: #2a2a4e;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+
+.result-fighter {
+    -fx-text-fill: #ccccee;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.result-vs {
+    -fx-text-fill: #555577;
+    -fx-font-size: 12px;
+}
+
+.result-summary {
+    -fx-text-fill: #e74c3c;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* ── RANKINGS TABLE ─────────────────────────────────────────────── */
+.rankings-table {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.rankings-table .column-header-background {
+    -fx-background-color: #12122a;
+}
+
+.rankings-table .column-header .label {
+    -fx-text-fill: #8888aa;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 1px;
+}
+
+.rankings-table .table-row-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #1e1e3a transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 2 0 2 0;
+}
+
+.rankings-table .table-row-cell:hover {
+    -fx-background-color: #1e1e3a;
+}
+
+.rankings-table .table-row-cell:selected {
+    -fx-background-color: #e74c3c22;
+}
+
+.rankings-table .table-cell {
+    -fx-text-fill: #ccccee;
+    -fx-font-size: 13px;
+    -fx-padding: 8 10 8 10;
+}
+
+/* Top-3 row highlights */
+.rank-gold {
+    -fx-background-color: #2a2200 !important;
+}
+
+.rank-gold .table-cell {
+    -fx-text-fill: #ffcc00 !important;
+}
+
+.rank-silver {
+    -fx-background-color: #1e1e2a !important;
+}
+
+.rank-bronze {
+    -fx-background-color: #2a1800 !important;
+}
+
+.rank-bronze .table-cell {
+    -fx-text-fill: #cc7733 !important;
+}
+
+.count-label {
+    -fx-text-fill: #8888aa;
+    -fx-font-size: 12px;
+}
+
+/* ── COMPARE VIEW ───────────────────────────────────────────────── */
+.compare-container {
+    -fx-background-color: transparent;
+}
+
+.compare-header {
+    -fx-background-color: #12122a;
+    -fx-background-radius: 10 10 0 0;
+    -fx-border-color: #2a2a4e;
+    -fx-border-width: 1;
+    -fx-border-radius: 10 10 0 0;
+}
+
+.fighter-header-card {
+    -fx-background-radius: 8;
+    -fx-min-height: 160;
+}
+
+.fpi-badge {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 8 3 8;
+    -fx-background-radius: 8;
+    -fx-margin: 4 0 0 0;
+}
+
+/* ── STAT ROWS ──────────────────────────────────────────────────── */
+.stat-row {
+    -fx-background-color: #12122a;
+    -fx-padding: 10 16 10 16;
+    -fx-border-color: transparent transparent #1e1e3a transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.stat-row:hover {
+    -fx-background-color: #1a1a35;
+}
+
+.stat-label {
+    -fx-text-fill: #8888aa;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 1px;
+    -fx-alignment: CENTER;
+}
+
+.stat-value-left {
+    -fx-text-fill: #e74c3c;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_RIGHT;
+}
+
+.stat-value-right {
+    -fx-text-fill: #3498db;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* ── WIN PROBABILITY ────────────────────────────────────────────── */
+.win-prob-section {
+    -fx-background-color: #0f0f22;
+    -fx-background-radius: 0 0 10 10;
+    -fx-border-color: #2a2a4e;
+    -fx-border-width: 0 1 1 1;
+    -fx-border-radius: 0 0 10 10;
+    -fx-padding: 16;
+}
+
+.prob-value-red {
+    -fx-text-fill: #e74c3c;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.prob-value-blue {
+    -fx-text-fill: #3498db;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.prob-bar-container {
+    -fx-background-color: #1e1e3a;
+    -fx-background-radius: 8;
+    -fx-pref-width: 300;
+    -fx-max-width: 300;
+}
+
+.disclaimer {
+    -fx-text-fill: #555577;
+    -fx-font-size: 11px;
+    -fx-font-style: italic;
+    -fx-padding: 6 0 0 0;
+}
+
+/* ── BUTTONS ────────────────────────────────────────────────────── */
+.share-button {
+    -fx-background-color: #1e1e3a;
+    -fx-text-fill: #8888cc;
+    -fx-border-color: #3a3a6a;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-font-size: 12px;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+}
+
+.share-button:hover {
+    -fx-background-color: #2a2a5a;
+    -fx-text-fill: #ccccff;
+}
+
+.compare-button {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 8 16 8 16;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.compare-button:hover {
+    -fx-background-color: #c0392b;
+}
+
+/* ── SCROLL PANE ────────────────────────────────────────────────── */
+.card-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.card-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.card-scroll .scroll-bar {
+    -fx-background-color: #12122a;
+}
+
+.card-scroll .scroll-bar .thumb {
+    -fx-background-color: #3a3a6a;
+    -fx-background-radius: 4;
+}
+
+/* ── EMPTY STATE ────────────────────────────────────────────────── */
+.empty-label {
+    -fx-text-fill: #555577;
+    -fx-font-size: 14px;
+    -fx-font-style: italic;
+    -fx-padding: 20;
+}

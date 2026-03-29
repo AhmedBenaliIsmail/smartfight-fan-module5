@@ -1,0 +1,86 @@
+﻿FIGHTSPHERE AI
+Fan Experience Platform - Module 5
+Technical Project Documentation
+
+
+Project NameFightSphere AI - Combat Sports Event ManagementModuleModule 5 - Fan Experience & Public PortalDeveloperAhmed IsmailStackJavaFX 21 + Maven + MySQL 8 + Java 17StatusPhase 1 Complete - Phase 2 In ProgressAcademic Year2025 - 2026InstitutionESPRIT School of Engineering
+
+March 2026
+
+
+1. PROJECT OVERVIEW
+
+1.1 Background & Context
+Combat sports events in Tunisia - boxing, MMA, kickboxing, judo, and wrestling - have historically been managed using unstructured tools: social media groups, messaging applications, and spreadsheets. This fragmented approach leads to poor event visibility, unfair matchmaking, and weak audience engagement.
+FightSphere AI was designed to close this gap by providing a centralized, professional-grade platform that manages events, ranks fighters, and engages fans - all powered by a transparent, rule-based AI system inspired by the UFC model.
+1.2 Platform Architecture
+ModuleOwnerResponsibilityModule 1NassirEvent creation, venue management, schedulingModule 2AyoubFighter profiles, coach managementModule 3Ahmed AissaAI matchmaking engine, FPI rankingsModule 4MahdiFight results, statistics, judge scoresModule 5Ahmed IsmailFan portal, public interface, tickets, blog
+1.3 AI System
+The platform uses a rule-based Fighter Performance Index (FPI) - no machine learning. The formula is:
+FPI  =  (Wins × 3)  +  (Draws × 1)  −  (Losses × 2)  +  Activity Bonus
+Match compatibility scores range from 0-100%. Labels: Excellent (80-100), Acceptable (60-79), Risky (<60). All decisions remain with the organizer.
+
+
+2. MODULE 5 - FAN EXPERIENCE PORTAL
+
+2.1 Module Overview
+Module 5 is the public-facing, read-focused layer of FightSphere AI. It serves fans and casual viewers who want to follow combat sports events in Tunisia without needing organizer or fighter credentials. The module reads from the shared smartfight MySQL database and presents data in a polished, UFC-inspired dark-themed desktop interface.
+2.2 Use Cases
+#ActorUse Case1FanBrowse upcoming and completed public events2FanView fight cards with AI matchup compatibility scores3FanCheck fighter rankings filtered by discipline4FanCompare two fighters side-by-side with stat bars5FanView detailed fighter profiles with fight history6FanBook a ticket and receive a QR code7FanBrowse the event schedule timeline8FanRead and write combat sports blog articles9FanSearch fighters and events globally10FanView analytics: win methods, fighters per weight class
+
+
+2.3 Existing Features (Phase 1 Complete)
+⚔  Events & Fight CardsDisplays all PUBLIC events in a filterable left panel. Selecting an event loads the right panel with the accepted fight card - each matchup shown as a UFC-style versus card with the AI compatibility score badge (Excellent / Acceptable / Risky). For completed events, the system automatically switches to showing fight results. A share button copies formatted event + card text to clipboard.
+• DB tables: event, venue, discipline, match_proposal, fight_result
+• Services: EventService, FightCardService
+• Controller: FightCardController
+
+🏆  Fighter RankingsA full-width TableView showing all ranked fighters with discipline filter. The top 3 rows are highlighted gold, silver, and bronze. Ranking movement indicators (▲ ▼ -) show whether a fighter has moved up, dropped, or held position. Social sharing copies the current standings to clipboard.
+• DB tables: ranking, fighter, user, discipline, weight_class
+• Services: RankingService
+• Controller: RankingsController
+
+⚖  Compare FightersSide-by-side fighter comparison. Two ComboBoxes select fighters; clicking Compare builds a full comparison view with red vs blue corner header cards (name, nickname, record, nationality, weight class, age, FPI badge) and dual ProgressBar stat rows for FPI Score, Aggression, Defense, Technique, Experience, Total Fights, and Win Rate. An AI win probability estimate is calculated from FPI + experience and displayed as a dual-bar visualization.
+• DB tables: fighter, user, weight_class, performance_score
+• Services: FighterService
+• Controller: CompareController
+
+
+
+2.4 New Features - Phase 2 Plan
+The following features are planned for implementation. They are grouped by priority and each satisfies the academic requirement of 4 parts: Overview, CRUD Functionality, Data Models, and JavaFX Implementation.
+#FeatureDescriptionPriority1Fighter Profile PageUFC-style profile: nickname hero, radar chart, fight history, coach info🔥 High2Live Fight Card PosterMain event in large poster layout, undercard below, countdown banner🔥 High3Fight Statistics DetailPost-fight: strikes accuracy, takedowns, judge scorecards dialog🔥 High4Event Extras - Module ASchedule timeline, QR ticket booking, my bookings tab (full CRUD)🎓 Academic5Blog & News - Module BArticle list/reader/editor, categories, search, draft/publish (CRUD)🎓 Academic6Weight Class Hub6 weight class cards, champion highlighted, ranked fighters per class📊 Medium7Analytics DashboardPieChart win methods, BarChart fighters per class, platform stats📊 Medium8Global Search BarSearch fighters + events simultaneously, dropdown results, navigate📊 Medium9Animated TransitionsFadeTransition on view switch - 5 lines, massive feel improvement✨ Polish10Status BarDB status, fighter count, last refresh time at bottom of window✨ Polish
+
+
+3. ACADEMIC MODULES (ESPRIT REQUIREMENT)
+
+Per the course requirements, Module 5 adds two complete functional modules. Each satisfies the 4 mandatory parts.
+Module A - Event Extras: Tickets & Schedule
+1. OverviewA fan-facing ticket booking system integrated with the event calendar. Fans browse event schedules, book a seat, receive a QR-coded ticket, and manage their bookings - all without leaving the application.2. FunctionalityCREATE: Book a ticket (insert event_booking). READ: View event schedule timeline, view my bookings by email. UPDATE: Booking status tracked (CONFIRMED → CANCELLED). DELETE: Cancel a booking. ADVANCED: QR code generation via ZXing library, email search, live countdown timer.3. Data ModelsNew table: event_booking (id, event_id, fan_name, fan_email, booked_at, status, qr_code_data). Reads: event, event_schedule, venue.4. JavaFXTabPane with 3 tabs: Schedule Timeline (cards per event_schedule row), Book a Ticket (form + validation + QR popup dialog), My Bookings (TableView with cancel button). Controller: EventExtrasController. View: EventExtrasView.fxml + QRTicketView.fxml.
+Module B - Blog & News: Combat Sports Content
+1. OverviewA content management hub where fans and staff publish articles about upcoming fights, fighter spotlights, event previews, and post-fight analysis. The module supports full content lifecycle management.2. FunctionalityCREATE: Write a new article with title, category, author, cover tag, and content. READ: Browse published articles, filter by category, read full article. UPDATE: Edit any article inline. DELETE: Delete with confirmation dialog. ADVANCED: Keyword search across titles and content, draft/published status toggle, category color badges.3. Data ModelsNew tables: blog_category (id, name, color_hex), blog_article (id, title, content, category_id, author_name, cover_tag, published_at, status). Categories seeded: Fight News, Fighter Spotlight, Event Preview, Analysis, Results.4. JavaFXSplit-pane layout: left panel = scrollable article list with search bar and category filter chips. Right panel = article reader in READ mode; switches to inline WRITE mode for create/edit. Controller: BlogController. View: BlogView.fxml.
+
+
+4. TECHNICAL ARCHITECTURE
+
+4.1 File Structure
+Package / FilePurposedatabase/DBConnectionSingleton JDBC connection to smartfight MySQLmodels/EventEvent data object (name, dates, status, venue, discipline)models/FighterFighter with record, age, win rate helpersmodels/FightCardAccepted matchup with compatibility score + labelmodels/FightResultCompleted fight: winner, method, round, timemodels/RankingRank position, points, movement indicatormodels/PerformanceScoreFPI breakdown: aggression, defense, technique, experiencemodels/EventBookingFan ticket booking with QR data (NEW)models/EventScheduleItemSingle slot on event timeline (NEW)models/BlogArticleFull article with category and status (NEW)models/BlogCategoryCategory name and color (NEW)models/FightStatisticPer-fighter fight stats (NEW)models/JudgeScoreIndividual judge scorecard (NEW)services/EventServiceReads PUBLIC events with venue + discipline joinsservices/FighterServiceReads fighters, performance scoresservices/FightCardServiceReads accepted matchups and fight resultsservices/RankingServiceReads rankings with discipline filterservices/EventBookingServiceFull CRUD for event_booking (NEW)services/EventScheduleServiceReads event_schedule per event (NEW)services/BlogServiceFull CRUD for blog_article + category (NEW)services/FighterProfileServiceAggregates fighter + coach + fight history (NEW)services/FightStatServiceReads fight_statistic + judge_score (NEW)services/AnalyticsServiceWin method counts, fighters per class, totals (NEW)services/SearchServiceGlobal search across fighters + events (NEW)controllers/HomeControllerSidebar navigation + transitions + searchcontrollers/FightCardControllerEvents list + fight card + countdowncontrollers/RankingsControllerRankings table + movement + sharecontrollers/CompareControllerFighter comparison + stat bars + win probcontrollers/FighterProfileControllerProfile page with radar chart (NEW)controllers/EventExtrasControllerTickets + schedule + QR (NEW)controllers/BlogControllerBlog CRUD list/reader/editor (NEW)controllers/AnalyticsControllerCharts + platform stats (NEW)
+4.2 Database Tables Used by Module 5
+TableKey FieldsUsed Byeventname, start_date, end_date, status, visibilityEventServicevenuename, address, city, capacityEventServicedisciplinename, weight_class, round_durationEventServiceevent_scheduletitle, scheduled_time, duration_minEventScheduleServicefighternickname, DOB, nationality, wins, losses, drawsFighterServiceuserfirst_name, last_name, email, role_idFighterServiceweight_classname, min_weight, max_weightFighterServicecoachspeciality, experience_years, certificationFighterProfileServiceevent_fighterevent_id, fighter_id, corner, weight_at_eventFighterServicematch_proposalfighter1_id, fighter2_id, compatibility, statusFightCardServicerankingrank_position, points, previous_position, seasonRankingServiceperformance_scorescore, aggression, defense, technique, experienceFighterServicefight_resultwinner_id, method, round_ended, time_endedFightCardServicefight_statisticstrikes_landed, strikes_thrown, takedownsFightStatServicejudge_scorejudge_name, score_red, score_blueFightStatServiceevent_bookingfan_name, fan_email, status, qr_code_data (NEW)EventBookingServiceblog_categoryname, color_hex (NEW)BlogServiceblog_articletitle, content, category_id, status (NEW)BlogService
+4.3 Maven Dependencies
+ArtifactVersionPurposeorg.openjfx:javafx-controls21.0.2JavaFX UI controls (TableView, ComboBox, etc.)org.openjfx:javafx-fxml21.0.2FXML loader for declarative UIcom.mysql:mysql-connector-j8.3.0JDBC driver for MySQL 8 connectioncom.google.zxing:core3.5.2QR code data encoding (NEW)com.google.zxing:javase3.5.2QR code image rendering (NEW)
+
+
+5. PHASE 1 IMPLEMENTATION SUMMARY
+
+Phase 1 has been completed by GitHub Copilot (Claude Haiku 4.5). The following files were generated following the existing code patterns established in this project.
+CategoryFilesContentsModels6EventScheduleItem, FightStatistic, JudgeScore, BlogArticle, BlogCategory, EventBookingServices8EventScheduleService, FightStatService, JudgeScoreService, BlogService, EventBookingService, FighterProfileService, SearchService, AnalyticsServiceControllers1FighterProfileControllerViews (FXML)1FighterProfileView.fxmlTotal161,661 lines of production code
+5.1 Remaining Work
+PhaseFeatureFiles to Create2Fighter Profile Page (radar chart, fight history)FighterProfileView.fxml (upgrade), CSS2Redesigned Fight Card Poster + Countdown TimerFightCardController.java (modify)2Fight Statistics DialogFightStatService, FightStatDialog.java2Weight Class HubWeightClassController + View + Service2Analytics DashboardAnalyticsController + AnalyticsView.fxml2Event Extras - Module A (FULL)EventExtrasController + View + QRCodeUtil2Blog & News - Module B (FULL)BlogController + BlogView.fxml3Global Search BarSearchService (done) + HomeController mod3Animated View TransitionsHomeController.navigateTo() - 5 lines3Status BarHomeView.fxml + HomeController
+
+
+FightSphere AI - Module 5 Documentation
+ESPRIT School of Engineering  ·  Academic Year 2025-2026  ·  March 2026
+FightSphere AIModule 5 - Fan Experience
+ESPRIT School of Engineering  ·  Confidential Academic Project  ·  Page Page
+
